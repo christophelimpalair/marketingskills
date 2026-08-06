@@ -1,12 +1,9 @@
 {
   "name": "marketing-skills",
-  "description": "Marketing skills for AI agents — conversion optimization, copywriting, SEO, paid ads, ad creative, and growth",
+  "description": "Marketing skills for AI agents: conversion optimization, copywriting, SEO, ads, email, analytics, pricing, sales, and planning",
   "version": "2.10.0",
-  "author": {
-    "name": "Corey Haines"
-  },
-  "homepage": "https://github.com/coreyhaines31/marketingskills",
-  "repository": "https://github.com/coreyhaines31/marketingskills",
+  "homepage": "https://github.com/christophelimpalair/marketingskills",
+  "repository": "https://github.com/christophelimpalair/marketingskills",
   "license": "MIT",
   "skills": "./skills"
 }

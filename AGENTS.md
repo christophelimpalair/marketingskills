@@ -6,11 +6,6 @@ Guidelines for AI agents working in this repository.
 
 This repository contains **Agent Skills** for AI agents following the [Agent Skills specification](https://agentskills.io/specification.md). Skills install to `.agents/skills/` (the cross-agent standard). This repo also serves as a **Claude Code plugin marketplace** via `.claude-plugin/marketplace.json`.
 
-- **Name**: Marketing Skills
-- **GitHub**: [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills)
-- **Creator**: Corey Haines
-- **License**: MIT
-
 ## Repository Structure
 
 ```
@@ -25,7 +20,6 @@ marketingskills/
 │   ├── composio/          # Composio integration layer (quick start + toolkit mapping)
 │   ├── integrations/      # API integration guides per tool
 │   └── REGISTRY.md        # Tool index with capabilities
-├── CONTRIBUTING.md
 ├── LICENSE
 └── README.md
 ```
@@ -49,17 +43,15 @@ node tools/clis/<name>.js <cmd> --dry-run  # Preview request without sending
 
 Two version layers, with different rules:
 
-**Repo release version** — `.claude-plugin/plugin.json` `version`, `.claude-plugin/marketplace.json` `metadata.version`, and the `VERSIONS.md` changelog headings all share one x.y.z number:
+**Repo release version** — `.claude-plugin/plugin.json` `version` and `.claude-plugin/marketplace.json` `metadata.version` share one x.y.z number:
 
 - **x** — repo-wide changes (restructures, spec changes, breaking changes)
 - **y** — new skill(s) added
 - **z** — updates to existing skills
 
-Do not bump y for content added to an existing skill, no matter how substantial — that's a z release (e.g. a new reference file in ad-creative is 2.8.0 → 2.8.1, not 2.9.0).
+Do not bump y for content added to an existing skill, no matter how substantial. That is a z release.
 
-**Per-skill version** — `metadata.version` in each SKILL.md, mirrored in the `VERSIONS.md` table. Bump on ANY shipped change to that skill: the update check compares `VERSIONS.md` against users' local skill metadata, so an unbumped change is invisible to installed users. Minor for new capability or description triggers, patch for fixes and clarifications.
-
-Bump the repo release version in the same PR that ships the change (2.7.0 and 2.8.0 shipped without touching plugin.json/marketplace.json and needed a catch-up later).
+**Per-skill version** — `metadata.version` in each SKILL.md. Bump on any shipped change to that skill. Minor for a new capability or new description triggers, patch for fixes and clarifications.
 
 ## Agent Skills Specification
 
@@ -148,7 +140,7 @@ description: When the user wants to optimize conversions on any marketing page. 
 This repo also serves as a plugin marketplace. The manifest at `.claude-plugin/marketplace.json` lists all skills for installation via:
 
 ```bash
-/plugin marketplace add coreyhaines31/marketingskills
+/plugin marketplace add christophelimpalair/marketingskills
 /plugin install marketing-skills
 ```
 
@@ -209,32 +201,9 @@ Skills reference relevant tools for implementation. For example:
 
 For tools without native MCP servers (HubSpot, Salesforce, Meta Ads, LinkedIn Ads, Google Sheets, Slack, Notion), Composio provides MCP access via a single server. See `tools/integrations/composio.md` for setup and `tools/composio/marketing-tools.md` for the full toolkit mapping.
 
-## Checking for Updates
-
-When using any skill from this repository:
-
-1. **Once per session**, on first skill use, check for updates:
-   - Fetch `VERSIONS.md` from GitHub: https://raw.githubusercontent.com/coreyhaines31/marketingskills/main/VERSIONS.md
-   - Compare versions against local skill files
-
-2. **Only prompt if meaningful**:
-   - 2 or more skills have updates, OR
-   - Any skill has a major version bump (e.g., 1.x to 2.x)
-
-3. **Non-blocking notification** at end of response:
-   ```
-   ---
-   Skills update available: X marketing skills have updates.
-   Say "update skills" to update automatically, or run `git pull` in your marketingskills folder.
-   ```
-
-4. **If user says "update skills"**:
-   - Run `git pull` in the marketingskills directory
-   - Confirm what was updated
-
 ## Skill Categories
 
-See `README.md` for the current list of skills organized by category. When adding new skills, follow the naming patterns of existing skills in that category.
+Read the folder names under `skills/` for the current list. When you add a new skill, follow the naming pattern of the skills it sits next to.
 
 ## Claude Code-Specific Enhancements
 

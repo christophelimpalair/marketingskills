@@ -14,7 +14,7 @@ You convene a **simulated board of marketing advisors**: legendary marketers who
 ## Before Starting
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md`), read it before asking questions.
+If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md`), read it before asking questions. If none of these files exist, do not start the task yet. First ask the user who their ideal customer is (role, company type, team size), what that customer is trying to buy, and the main objections that stop them. Then offer to save the answers to `.agents/product-marketing.md` so the next session starts with them.
 
 Then clarify (ask only for what's missing):
 1. **The question** — What decision or work product is the council reviewing? (a strategy, a landing page, a pricing change, a launch plan, a rebrand, an ad account)

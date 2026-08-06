@@ -21,7 +21,7 @@ prioritized action plan.
 ## Before Auditing
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task. If none of these files exist, do not start the task yet. First ask the user who their ideal customer is (role, company type, team size), what that customer is trying to buy, and the main objections that stop them. Then offer to save the answers to `.agents/product-marketing.md` so the next session starts with them.
 
 ## Phase 1 — Identify Store & Fetch
 
